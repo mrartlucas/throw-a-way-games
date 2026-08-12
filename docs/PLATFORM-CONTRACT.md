@@ -1,0 +1,91 @@
+# Throw A Way Games Platform Contract
+
+## Purpose
+
+This document is the shared hardware/runtime contract for all Throw A Way Games Dartsnut / PixelDarts titles. Individual game repositories may add sport-specific behavior, but they should not redefine these platform rules without an explicit series-level change.
+
+## 1. Framebuffer
+
+The cabinet framebuffer is treated as RGB888, 128 pixels wide by 160 pixels tall.
+
+- Full framebuffer: `128 × 160`
+- Byte length: `128 × 160 × 3 = 61,440` bytes
+- Main screen: `x=0..127`, `y=0..127`
+- Lower screen: native `64 × 32`, packed at `x=0..63`, `y=128..159`
+- Lower-right packed region `x=64..127`, `y=128..159` stays black unless verified cabinet behavior establishes another supported use
+
+Game manifests should use `[128, 160]` unless a future verified platform change supersedes this contract.
+
+## 2. Screen responsibilities
+
+### Main 128×128
+
+Gameplay-first. Prefer the sport/game world, dart-sensitive targets, and primary action animation. Avoid clutter that competes with aiming.
+
+### Lower 64×32
+
+Shared support layer for:
+
+- game/mode selection
+- Arcade / Pro selection when used
+- Aim / Power / other pre-throw setup
+- THROW READY
+- player identity and color
+- score / ball / round status
+- results and event callouts
+- sport-specific secondary animation
+
+The lower screen should feel related across the series without forcing identical artwork or rules.
+
+## 3. Player colors
+
+- P1: Blue
+- P2: Red
+- P3: Green
+- P4: Yellow
+
+## 4. Dart semantic handling
+
+A raw SDK dart event is not automatically a new game throw.
+
+Series-level behavior:
+
+1. One physical dart placement may create at most one semantic throw.
+2. A dart that remains physically active at the same index and coordinate must not repeat-score.
+3. The game observes active darts across frames and maintains a baseline keyed by dart index.
+4. Physical removal removes that active placement from the baseline and re-arms that dart index for a future throw.
+5. Normal `get_dart_hits()` transition evidence is accepted when available.
+6. If a normal hit is reported as blocked or omitted but an active dart's coordinate changes from the previous baseline, the changed active coordinate may be treated as the fresh semantic throw.
+7. During setup/result/recovery phases, pending dart evidence should be consumed or baselined so it cannot become a delayed score later.
+8. After a scored throw, game flow may explicitly wait for physical removal before accepting the next semantic throw.
+
+This model exists because the cabinet can continue reporting a physically inserted dart at the same location until it is removed.
+
+## 5. Buttons
+
+Verified common button names used by the platform layer:
+
+- `btn_a`
+- `btn_b`
+- `btn_up`
+- `btn_right`
+- `btn_left`
+- `btn_down`
+- `btn_home`
+- `btn_reserved`
+
+Individual games may assign context-specific meaning, but shared conventions should be preferred where practical.
+
+## 6. Series presentation rule
+
+Every title should share recognizable operating language while remaining tailored to its game.
+
+Examples:
+
+- Throw a Strike: bowling lane, pinfall, bowling score language
+- Throw a Ball: skee ramp, rolling ball, tickets, arcade score language
+- Throw a Bag: cornhole board/bag language
+- Throw a Shoe: horseshoe/ringer language
+- Throw a Dart: aim-and-shoot gallery language
+
+Shared structure should come from controls, player colors, screen roles, transitions, and platform behavior, not from cloning one game's art or scoring system into another.
