@@ -37,6 +37,16 @@ Shared support layer for:
 
 The lower screen should feel related across the series without forcing identical artwork or rules.
 
+### Compact selector arrows
+
+Horizontally changeable lower-screen menu values use short left/right arrow cues near the edges of the selectable row.
+
+- Keep the arrows compact so long centered labels such as `PITCH PERFECT` retain maximum usable width.
+- Keep the selected value centered between the arrows.
+- Prefer the shared condensed/tall series font before shrinking the selected label to an unreadable size.
+- The arrows are navigation cues, not part of the selected text.
+- Use the shared `A` select/next and `B` back conventions where those actions apply.
+
 ## 3. Player colors
 
 - P1: Blue
@@ -98,15 +108,17 @@ Every Throw A Way Games title should present an intentional loading state as soo
 
 - The main `128 × 128` screen should show a large, clearly readable loading presentation.
 - The lower `64 × 32` screen should show a matching loading presentation at the same time.
-- Early implementations may use a simple `LOADING...` treatment and progress bar. Game logos, character art, and title-specific branding may be added later without changing the runtime rule.
+- Use a simple `LOADING...` treatment with a continuous progress bar that visibly moves/fills as startup advances.
+- Do not represent loading as a few disconnected grouped blocks or static stage cards when a progress bar is being shown.
+- Game logos, character art, and title-specific branding may be added later without changing the runtime rule.
 - Both screens should visually agree that the game is loading so the cabinet never appears inactive or broken.
 
 ### Runtime behavior
 
 1. Draw the loading presentation before initializing heavier optional systems or loading large game asset groups whenever the runtime permits it.
 2. Keep the loading-screen resources extremely small and immediately available. The loader must not depend on the same large assets it is waiting to initialize.
-3. Update the progress bar or loading state through real startup milestones when practical, such as core boot, audio, graphics/assets, game data, and ready state.
-4. If exact percentage progress is not available, use a small number of deterministic startup stages rather than displaying a misleading precision percentage.
+3. Advance the progress bar through real startup work when practical, such as core boot, audio, graphics/assets, game data, and ready state.
+4. If exact percentage progress is not available, map deterministic startup work to a smoothly advancing bar rather than displaying a false numeric percentage.
 5. Hold a brief `READY` or completed state only if it improves the transition, then move directly into the title/menu flow.
 6. Do not require player input to dismiss a normal loading screen.
 7. Loading presentation must not accept dart throws as gameplay input. Any dart/button evidence occurring during loading should be ignored or baselined so it cannot become a delayed action after startup.
