@@ -89,3 +89,28 @@ Examples:
 - Throw a Dart: aim-and-shoot gallery language
 
 Shared structure should come from controls, player colors, screen roles, transitions, and platform behavior, not from cloning one game's art or scoring system into another.
+
+## 7. Universal loading-screen rule
+
+Every Throw A Way Games title should present an intentional loading state as soon as its game code is able to draw. A blank or apparently frozen cabinet should not be the normal startup experience for larger games.
+
+### Dual-screen presentation
+
+- The main `128 × 128` screen should show a large, clearly readable loading presentation.
+- The lower `64 × 32` screen should show a matching loading presentation at the same time.
+- Early implementations may use a simple `LOADING...` treatment and progress bar. Game logos, character art, and title-specific branding may be added later without changing the runtime rule.
+- Both screens should visually agree that the game is loading so the cabinet never appears inactive or broken.
+
+### Runtime behavior
+
+1. Draw the loading presentation before initializing heavier optional systems or loading large game asset groups whenever the runtime permits it.
+2. Keep the loading-screen resources extremely small and immediately available. The loader must not depend on the same large assets it is waiting to initialize.
+3. Update the progress bar or loading state through real startup milestones when practical, such as core boot, audio, graphics/assets, game data, and ready state.
+4. If exact percentage progress is not available, use a small number of deterministic startup stages rather than displaying a misleading precision percentage.
+5. Hold a brief `READY` or completed state only if it improves the transition, then move directly into the title/menu flow.
+6. Do not require player input to dismiss a normal loading screen.
+7. Loading presentation must not accept dart throws as gameplay input. Any dart/button evidence occurring during loading should be ignored or baselined so it cannot become a delayed action after startup.
+
+### Platform limitation
+
+If Dartsnut / PixelDarts spends time loading or mounting the game package before the title's code begins executing, the title cannot draw during that platform-owned pre-launch interval. The universal rule applies from the earliest frame the game itself controls.
