@@ -4,6 +4,8 @@
 
 This document is the shared hardware/runtime contract for all Throw A Way Games Dartsnut / PixelDarts titles. Individual game repositories may add sport-specific behavior, but they should not redefine these platform rules without an explicit series-level change.
 
+Reusable interaction patterns that sit above this hardware/runtime contract are documented in [`GAMEPLAY-PATTERNS.md`](GAMEPLAY-PATTERNS.md).
+
 ## 1. Framebuffer
 
 The cabinet framebuffer is treated as RGB888, 128 pixels wide by 160 pixels tall.
@@ -34,8 +36,11 @@ Shared support layer for:
 - score / ball / round status
 - results and event callouts
 - sport-specific secondary animation
+- short contextual button challenges during appropriate gameplay states or natural dart-removal windows
 
 The lower screen should feel related across the series without forcing identical artwork or rules.
+
+When the lower screen temporarily becomes an interactive challenge, it must clearly communicate the active controls and return cleanly to normal play. Games must consume/baseline dart evidence during that state so removed or retained darts cannot become delayed gameplay throws.
 
 ### Compact selector arrows
 
@@ -66,7 +71,7 @@ Series-level behavior:
 4. Physical removal removes that active placement from the baseline and re-arms that dart index for a future throw.
 5. Normal `get_dart_hits()` transition evidence is accepted when available.
 6. If a normal hit is reported as blocked or omitted but an active dart's coordinate changes from the previous baseline, the changed active coordinate may be treated as the fresh semantic throw.
-7. During setup/result/recovery phases, pending dart evidence should be consumed or baselined so it cannot become a delayed score later.
+7. During setup/result/recovery/temporary-control phases, pending dart evidence should be consumed or baselined so it cannot become a delayed score later.
 8. After a scored throw, game flow may explicitly wait for physical removal before accepting the next semantic throw.
 
 This model exists because the cabinet can continue reporting a physically inserted dart at the same location until it is removed.
@@ -84,7 +89,7 @@ Verified common button names used by the platform layer:
 - `btn_home`
 - `btn_reserved`
 
-Individual games may assign context-specific meaning, but shared conventions should be preferred where practical.
+Individual games may assign context-specific meaning, but shared conventions should be preferred where practical. Temporary game states may remap buttons for clearly communicated short challenges, then must return them to their normal contextual meanings.
 
 ## 6. Series presentation rule
 
