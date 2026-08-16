@@ -133,3 +133,33 @@ Shared mechanics should feel familiar, but each title should keep its own fantas
 - Humor should appear at meaningful gameplay moments rather than constantly covering the playfield.
 - Critical status such as score, danger, current target, turn, and required action must remain readable even when a joke/callout is playing.
 - The lower screen is the preferred home for short reaction lines and event animation when the main screen needs to stay aimable.
+
+## 9. THROW READY interstitial pattern
+
+Unless a game explicitly needs a different presentation, `THROW READY` should behave like a fighting-game round callout rather than a permanent waiting screen.
+
+- After a throw resolves, keep the current gameplay state visible so the player can read target changes, knocked-down objects, combo opportunities, and the next strategic shot.
+- While waiting for the next throw, alternate the lower screen between the current gameplay-state view and `THROW READY`.
+- Continue alternating until the next valid dart throw begins.
+- The effect should feel like a quick `ROUND 1 / FIGHT!` readiness cue, not a loading screen or blocking state.
+- Games may override this only when continuous target motion, timing, or another mechanic makes the alternation inappropriate.
+
+## 10. Universal combo and bonus audio placeholder
+
+Until final themed audio is authored, all Throw A Way Games titles use the **Throw a Strike 100-Pin bonus sound package** as the universal placeholder language for exciting combo and bonus events.
+
+Use that placeholder package for events such as:
+
+- combos and streaks
+- pattern completions
+- multipliers
+- special chains
+- row / board clears
+- jackpots and jackpot-like awards
+- bonus targets
+- high-value bonus triggers
+- other celebratory gameplay events
+
+The presentation should feel exciting and arcade-forward, with the same slot-machine-like payoff energy established by 100-Pin. Individual games can later replace the placeholder sounds with themed audio without changing their scoring or combo logic.
+
+The base/core game in a family can keep its combo rules simple and readable; more experimental machines in that family may build wilder bonus systems on top of the same shared presentation language.
