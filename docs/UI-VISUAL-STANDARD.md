@@ -174,3 +174,59 @@ The 128×128 main screen remains gameplay-first.
 ## 13. Exceptions
 
 A game may intentionally break these rules when its mechanic genuinely needs another layout, but exceptions should be explicit. Do not casually drift menu geometry, font scale, arrow placement, helper spacing, or combo timing from title to title.
+
+## 14. Two combo presentation models
+
+Throw A Way Games uses two related combo models. A game should choose the one that matches its depth instead of forcing every bonus system into the same presentation.
+
+### A. Simple chained-event model
+
+Use for games whose core rules should stay immediately readable, such as regulation-style play or a base machine inside a family.
+
+Reference:
+
+`result → one combo callout → updated board`
+
+Examples include STRIKE → TURKEY or a simple DOUBLE / TRIPLE pattern bonus.
+
+The combo can award points, but the presentation is primarily one result followed by one bonus beat.
+
+### B. 100-Pin stacking / cashout model
+
+Use when the game is intentionally built around accumulating many bonus layers and letting the score snowball.
+
+The 100-Pin reference is more robust than the simple event model:
+
+- base scoring continues to accumulate from ordinary play
+- completed combo shapes/patterns blink, pay, and clear
+- earned combo pieces may be stored as progression state rather than disappearing from the scoring logic
+- compatible earned pieces can combine into larger combo structures later
+- larger combinations create bigger cashout moments and may consume the component pieces that formed them
+- streak bonuses, precision/destruction bonuses, achievements, and other awards may stack on top of the same round
+- achievements/bonus conditions may repeat when the game rules allow it
+- the end-of-round presentation may aggregate several separate scoring layers before revealing the final ROUND TOTAL
+
+The important experience is **points piling on points**. The player should see the score grow through a sequence of earned layers rather than receive one opaque final number.
+
+## 15. 100-Pin stacked-combo display rhythm
+
+For games using the stacking/cashout model, do not compress every earned award into one tiny callout.
+
+Preferred rhythm:
+
+`base result → combo cashout → next stacked bonus → next stacked bonus → ROUND TOTAL`
+
+Guidelines:
+
+- each meaningful bonus gets a short readable beat
+- keep the running score visibly increasing as each layer is added
+- small/ordinary bonuses can use compact callouts
+- Major / Super-style combo cashouts may take over the full lower screen for a stronger arcade payoff
+- use flashing/pulsing and the universal 100-Pin bonus sound family to make each added layer feel like another reel hitting on a slot machine
+- escalating awards should sound and look increasingly valuable
+- the sequence may last longer than the simple 1.5 second event model when several legitimate bonuses are being cashed out
+- do not rush a multi-layer tally so quickly that the player cannot tell why the score jumped
+
+The visual goal is not merely `BONUS +500`. It is a cascade: **earned thing → points added → next earned thing → more points added → final total**.
+
+This stacking model is a reusable series pattern for machines that are meant to get wild with combos, while simpler base games can stay closer to the chained-event model.
