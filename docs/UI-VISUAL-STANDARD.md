@@ -1,0 +1,176 @@
+# Throw A Way Games UI / Visual Standard
+
+## Purpose
+
+This document locks the reusable menu, lower-screen typography, spacing, player-selection, THROW READY, and combo-callout presentation language for the Throw A Way Games series.
+
+The goal is consistency without forcing every game to use identical themed art.
+
+## 1. Pixel UI foundation
+
+- Lower screen is native **64×32**.
+- Use hard pixel edges only. No antialiasing, blur, or soft scaling.
+- Shared compact alphabet is a **3×5 pixel glyph** family.
+- Normal small text uses `1×1` glyph pixels.
+- Large focal text normally keeps the same glyph shapes and scales vertically or at `2×` rather than changing typeface.
+- Standard character advance is **4 px**.
+- Long menu labels may tighten to **3 px advance** before shrinking the actual glyphs.
+- Readability wins over decorative typography.
+
+## 2. Standard lower-screen menu bands
+
+Use three stable vertical zones so screens feel related across titles:
+
+- **Header band:** starts around `y=2`.
+- **Focal selection band:** starts around `y=11`.
+- **Helper/action band:** starts around `y=26`.
+
+A thin 1 px border may frame the 64×32 display.
+
+Default series color roles:
+
+- border / category header: purple or game-equivalent accent
+- main selected value: white
+- active navigation / helper text: cyan
+- selected / locked / bonus emphasis: yellow
+- player identity: P1 Blue, P2 Red, P3 Green, P4 Yellow
+
+Themes may recolor secondary art, but the hierarchy should stay obvious.
+
+## 3. Menu header and selected value
+
+Standard setup/menu screen:
+
+- small category/header centered near `y=2`
+- selected machine/mode/style centered near `y=11`
+- focal selected value uses the tall Strike-style treatment, typically `sy=2`
+- keep safe left/right margins
+- if a selected label is too wide for 58 px at normal 4 px advance, tighten character advance to 3 px before reducing glyph size
+
+Do not allow long names to turn into unreadable mush. A short approved display name may be used when necessary.
+
+## 4. Selector arrows
+
+Horizontally selectable values use compact **3×5 chevrons**.
+
+Reference placement on 64×32:
+
+- left chevron begins around `x=2, y=14`
+- right chevron begins around `x=59, y=14`
+- selected value remains centered between them
+- arrows are navigation cues, not part of the title text
+
+Keep the arrows small enough that long names still have breathing room.
+
+## 5. Player-select screen
+
+Player select uses the established Throw a Strike / Throw a Ball layout:
+
+- `PLAYERS` centered near `y=2`
+- player numbers `1 2 3 4` across the screen
+- reference x positions: **8, 23, 38, 53**
+- numbers begin near `y=12` and use the taller `sy=2` treatment
+- selected player number is yellow; unselected numbers are white
+- a small yellow 3-pixel marker/arrow sits directly beneath the selected number around `y=23–24`
+- bottom helper remains centered or evenly distributed near `y=26`
+
+Do not replace this with a vertical list or oversized player cards unless a game explicitly needs another layout.
+
+## 6. Bottom helper/action spacing
+
+The bottom row must never be bunched into the center.
+
+For two simultaneous actions such as `A NEXT` and `B BACK`:
+
+- `A` command anchors toward the left, around `x=3`
+- `B` command anchors toward the right edge with a similar outer margin
+- both sit on the same baseline near `y=26`
+- if either phrase becomes too wide for its half, tighten character advance from 4 px to 3 px
+
+For a single action, center it.
+
+This spacing rule applies to menus, setup, gameplay helpers, Game Over choices, and future titles unless explicitly overridden.
+
+## 7. Gameplay player badge
+
+When a gameplay lower screen needs a persistent player identifier:
+
+- show `P1`, `P2`, `P3`, or `P4` in that player's series color
+- default position is **top-left**, starting near `x=2, y=2`
+- do not let the badge collide with the central focal callout
+
+## 8. THROW READY presentation
+
+`THROW READY` is not a quiet status label. It is the cabinet's equivalent of a fighting-game round cue.
+
+Reference 64×32 treatment:
+
+- `THROW` centered around `y=6`
+- `READY` centered around `y=18`
+- both use the same 3×5 glyph family at approximately **2× horizontal and 2× vertical scale**
+- `THROW` may use yellow emphasis
+- `READY` may use cyan emphasis
+- player/setup lock information may remain compact in a corner when needed
+
+Between throws, the lower screen should alternate between:
+
+`current gameplay state → THROW READY → current gameplay state → THROW READY`
+
+until the next valid dart is thrown, unless a game's live movement/timing makes that pattern inappropriate.
+
+The gameplay-state frame is important because it lets the player see what changed, read open targets, and plan combos before throwing again.
+
+## 9. Event and combo callout hierarchy
+
+Throw a Strike establishes the series event rhythm: a resolved result gets its own readable beat, and a triggered combo/bonus follows as a second celebratory beat rather than being piled onto the same frame.
+
+Reference order:
+
+`impact/result → result callout → combo/bonus callout → return to gameplay state / THROW READY cycle`
+
+Examples:
+
+- `STRIKE` first, then `TURKEY` when the third consecutive strike completes the streak
+- a normal hit result first, then `DOUBLE SPLAT`, `TRIPLE SPLAT`, pattern bonus, multiplier, jackpot, row clear, or another game-specific bonus
+
+Do not stack multiple large callouts on top of each other. One strong message at a time reads better on a tiny display and makes each reward feel bigger.
+
+## 10. Strike reference timing for chained combo events
+
+Throw a Strike uses a **1.5 second result presentation window**. For the third strike that triggers TURKEY, the STRIKE callout occupies the first half of that window and TURKEY takes over for the second half.
+
+This is the preferred default pattern for chained combo events:
+
+- total result/bonus presentation target: about **1.5 seconds**
+- primary result first
+- combo/bonus takeover roughly halfway through when both need to be shown
+- large centered callout gets the visual priority
+- score / round / supporting information stays secondary
+
+Individual games may tune timing for readability, but should preserve the two-beat escalation instead of firing everything at once.
+
+## 11. Combo / bonus visual language
+
+When a combo triggers:
+
+- interrupt ordinary helper text briefly
+- display the combo name as the dominant centered message
+- use yellow or another bright bonus emphasis color
+- pair it with the universal temporary combo/bonus audio package
+- allow flashing, short pulses, slot-machine-style energy, or game-themed accent animation as long as the text stays readable
+- after the bonus beat, return cleanly to the updated gameplay-state view so the player can understand what the bonus changed
+
+For now, all games use the **Throw a Strike 100-Pin bonus sound package** as the universal placeholder audio for combos, streaks, pattern completions, multipliers, special chains, row/board clears, jackpots, and similar high-value events.
+
+## 12. Main-screen rule during lower-screen callouts
+
+The 128×128 main screen remains gameplay-first.
+
+- Do not cover aimable targets with oversized UI unless the event itself requires a main-screen takeover.
+- Prefer the lower screen for text-heavy combo/event callouts.
+- Main-screen animation may celebrate the same event, but it should not make the next board state impossible to read.
+- When the player needs to plan the next shot, preserve or restore the updated playfield before the next THROW READY cycle.
+
+## 13. Exceptions
+
+A game may intentionally break these rules when its mechanic genuinely needs another layout, but exceptions should be explicit. Do not casually drift menu geometry, font scale, arrow placement, helper spacing, or combo timing from title to title.
